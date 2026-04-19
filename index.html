@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="description" content="B.Tech 3rd Year Student Portfolio - Showcasing technical projects, skills, and academic journey. Perfect for LinkedIn networking.">
+  <title>M. Bharath · B.Tech Portfolio | 3rd Year Student</title>
+  <!-- Google Fonts + modern font -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #f8fafd;
+      color: #0f172a;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #e2edf7;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, #0f2b3d, #1e4a76);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1e293b;
+      transition: 0.2s;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a:hover {
+      color: #1e4a76;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 22px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      background: #1e4a76;
+      color: white;
+      border: none;
+      box-shadow: 0 4px 8px rgba(30,74,118,0.2);
+    }
+
+    .btn-primary:hover {
+      background: #0f3b5e;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #cbd5e1;
+      color: #1e293b;
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+      border-color: #1e4a76;
+    }
+
+    /* Hero Section (Student) */
+    .hero {
+      padding: 60px 0 50px;
+    }
+
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .hero-content {
+      flex: 1.2;
+    }
+
+    .student-badge {
+      background: #e6f0fa;
+      color: #1e4a76;
+      padding: 5px 14px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .hero-content h1 {
+      font-size: 2.9rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .highlight {
+      color: #1e4a76;
+      background: linear-gradient(120deg, #e0f0ff, #ffffff);
+      padding: 0 4px;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: #334155;
+      max-width: 550px;
+      margin-bottom: 28px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .avatar-student {
+      flex: 0.8;
+      text-align: center;
+    }
+
+    .avatar-circle {
+      width: 250px;
+      height: 250px;
+      margin: 0 auto;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.08);
+      border: 3px solid white;
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Section Styling */
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid #e9f0f5;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 42px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 54px;
+      height: 4px;
+      background: #1e4a76;
+      border-radius: 3px;
+    }
+
+    /* Education card (special) */
+    .edu-card {
+      background: white;
+      border-radius: 28px;
+      padding: 28px 32px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+      border: 1px solid #e2edf7;
+      margin-bottom: 30px;
+    }
+
+    .edu-details {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cgpa {
+      background: #1e4a7610;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-weight: 700;
+      color: #1e4a76;
+    }
+
+    /* Skills grid */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .skill-chip {
+      background: white;
+      padding: 10px 22px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      border: 1px solid #dce5f0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+
+    .skill-chip i {
+      color: #1e4a76;
+      font-size: 1rem;
+    }
+
+    .skill-chip:hover {
+      transform: translateY(-3px);
+      border-color: #8bb9e0;
+      background: #fafeff;
+    }
+
+    /* Projects Grid (student focus) */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      transition: all 0.3s;
+      border: 1px solid #e9f0f5;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.02);
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+      border-color: #cde1f0;
+    }
+
+    .project-icon {
+      background: linear-gradient(135deg, #132c42, #1e4a76);
+      padding: 28px 0;
+      text-align: center;
+      color: white;
+      font-size: 2.8rem;
+    }
+
+    .project-info {
+      padding: 24px;
+    }
+
+    .project-info h3 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .project-info p {
+      color: #475569;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tech-stack span {
+      background: #eff6ff;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #1e4a76;
+    }
+
+    .project-link {
+      font-weight: 700;
+      color: #1e4a76;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    /* Internship / Experience */
+    .internship-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .intern-item {
+      background: white;
+      padding: 20px 28px;
+      border-radius: 24px;
+      border-left: 5px solid #1e4a76;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      border: 1px solid #eef3fc;
+      border-left-width: 6px;
+    }
+
+    .intern-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .intern-date {
+      font-size: 0.8rem;
+      color: #1e4a76;
+      font-weight: 600;
+    }
+
+    /* Achievements & Certifications */
+    .achievements-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .achieve-card {
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      flex: 1;
+      min-width: 200px;
+      border: 1px solid #e9f0f5;
+      text-align: center;
+      transition: 0.2s;
+    }
+    .achieve-card i {
+      font-size: 2rem;
+      color: #1e4a76;
+      margin-bottom: 12px;
+    }
+
+    /* Contact Section */
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .contact-details p {
+      margin: 18px 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .social-icon {
+      background: white;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: #1e293b;
+      border: 1px solid #dce5f0;
+      transition: all 0.2s;
+    }
+
+    .social-icon:hover {
+      background: #1e4a76;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 0.8rem;
+      color: #5b6e8c;
+      background: #ffffffd0;
+    }
+
+    /* Mobile Responsive */
+    .menu-toggle {
+      display: none;
+      font-size: 1.6rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #0f172a;
+    }
+
+    @media (max-width: 780px) {
+      .navbar {
+        flex-wrap: wrap;
+      }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0 12px;
+        gap: 1rem;
+      }
+      .nav-links.show {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .hero-grid {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+      .hero-buttons {
+        justify-content: center;
+      }
+      .section-title:after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .section-title {
+        display: block;
+        text-align: center;
+      }
+      .contact-flex {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .avatar-circle {
+        width: 190px;
+        height: 190px;
+      }
+      .edu-details {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="navbar">
+      <div class="logo">M. Bharath</div>
+      <button class="menu-toggle" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero Section - Student Focus -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="student-badge"><i class="fas fa-graduation-cap"></i> B.Tech 3rd Year · CSE</span>
+        <h1>Hi, I'm <span class="highlight">M. Bharath</span> — Building innovative solutions for tomorrow's tech</h1>
+        <p class="hero-desc">A passionate developer with strong foundation in full-stack & AI. Looking for internship opportunities to drive impact.</p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary"><i class="fas fa-code-branch"></i> Explore Work</a>
+          <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Hire Me</a>
+        </div>
+        <div class="social-links">
+          <a href="https://github.com/BHARATH07-mbr" class="social-icon" target="_blank"><i class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/bharath-m-135a913a1" class="social-icon" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="avatar-student">
+        <div class="avatar-circle">
+          <img src="images/profile.jpeg" alt="M. Bharath">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section (Highlight B.Tech 3rd Year) -->
+  <section id="education">
+    <div class="container">
+      <h2 class="section-title">Academic Journey</h2>
+      <div class="edu-card">
+        <div class="edu-details">
+          <div>
+            <h3 style="font-size: 1.6rem; margin-bottom: 6px;">B.Tech in Computer Science & Engineering</h3>
+            <p style="color: #475569;">Siddharth Institute of Science and Technology, Puttur · 2023 – 2027</p>
+            <p style="margin-top: 12px;">Relevant Coursework: DSA, OOP, DBMS, Operating Systems, Web Dev, Machine Learning</p>
+          </div>
+          <div class="cgpa"><i class="fas fa-star"></i> CGPA: 7.7 / 10.0</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Tech Arsenal & Tools</h2>
+      <div class="skills-grid" id="skillsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Projects Section (Student specific projects) -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Achievements & Certificates -->
+  <section id="achievements">
+    <div class="container">
+      <h2 class="section-title">Achievements & Certifications</h2>
+      <div class="achievements-grid" id="achievementsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container contact-flex">
+      <div class="contact-details">
+        <h2 class="section-title" style="margin-bottom: 24px;">Let's Connect</h2>
+        <p><i class="fas fa-envelope" style="color:#1e4a76;"></i> muddulurubharath2005@gmail.com</p>
+        <p><i class="fas fa-phone-alt" style="color:#1e4a76;"></i> +91 93923 94153</p>
+        <p><i class="fas fa-map-marker-alt" style="color:#1e4a76;"></i> Tirupati, India (Open to remote)</p>
+        <div class="social-links">
+          <a href="https://github.com/BHARATH07-mbr" class="social-icon" target="_blank"><i class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/bharath-m-135a913a1" class="social-icon" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-leetcode"></i></a>
+        </div>
+      </div>
+      <div style="flex:1; background: white; border-radius: 28px; padding: 28px; border:1px solid #e9f0f5;">
+        <h3>Open for summer 2026 internships</h3>
+        <p style="margin: 16px 0;">📌 Actively seeking SDE / frontend / full-stack roles. Let's build something impactful!</p>
+        <a href="mailto:muddulurubharath2005@gmail.com" class="btn btn-primary" style="width:100%; justify-content:center;"><i class="fas fa-envelope-open-text"></i> Drop a message</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 M. Bharath — Built with dedication | 3rd Year B.Tech Portfolio</p>
+</footer>
+
+<script>
+  // Skills Data
+  const skills = [
+    { name: "C++ / DSA", icon: "fas fa-code" },
+    { name: "Python", icon: "fab fa-python" },
+    { name: "JavaScript (React)", icon: "fab fa-react" },
+    { name: "Node.js / Express", icon: "fab fa-node-js" },
+    { name: "HTML5 & CSS3", icon: "fab fa-html5" },
+    { name: "Tailwind CSS", icon: "fab fa-css3-alt" },
+    { name: "MongoDB", icon: "fas fa-database" },
+    { name: "Git & GitHub", icon: "fab fa-git-alt" }
+  ];
+
+  // Projects Data
+  const projects = [
+    {
+      title: "HomeVerse",
+      description: "A full-stack property rental system that allows users to browse, list, and manage rental properties with ease.",
+      tags: ["React", "Node.js", "MongoDB", "Tailwind"],
+      icon: "fas fa-home"
+    },
+    {
+      title: "Portfolio Website",
+      description: "Personal developer portfolio showcasing projects, skills, internships, and achievements with a clean responsive design.",
+      tags: ["HTML/CSS", "JavaScript", "Responsive"],
+      icon: "fas fa-laptop-code"
+    }
+  ];
+
+  // Achievements
+  const achievements = [
+    { title: "IBM AI Course", desc: "Completed IBM Artificial Intelligence fundamentals course", icon: "fas fa-brain" },
+    { title: "NPTEL Exam", desc: "Qualified NPTEL online certification exam", icon: "fas fa-certificate" },
+    { title: "AWS AI ML Scholarship", desc: "Completed foundational courses", icon: "fas fa-award" },
+    { title: "IBM Frontend Development", desc: "Completed IBM Frontend Development course", icon: "fab fa-html5" }
+  ];
+
+  function renderSkills() {
+    const container = document.getElementById('skillsGrid');
+    if(!container) return;
+    container.innerHTML = "";
+    skills.forEach(s => {
+      const chip = document.createElement('div');
+      chip.className = 'skill-chip';
+      chip.innerHTML = `<i class="${s.icon}"></i><span>${s.name}</span>`;
+      container.appendChild(chip);
+    });
+  }
+
+  function renderProjects() {
+    const container = document.getElementById('projectsGrid');
+    if(!container) return;
+    container.innerHTML = "";
+    projects.forEach(proj => {
+      const card = document.createElement('div');
+      card.className = 'project-card';
+      const tagsHtml = proj.tags.map(t => `<span>${t}</span>`).join('');
+      card.innerHTML = `
+        <div class="project-icon"><i class="${proj.icon}"></i></div>
+        <div class="project-info">
+          <h3>${proj.title}</h3>
+          <p>${proj.description}</p>
+          <div class="tech-stack">${tagsHtml}</div>
+          <a href="#" class="project-link" onclick="return false;">View case study →</a>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  function renderInternships() {
+    const container = document.getElementById('internshipList');
+    if(!container) return;
+    container.innerHTML = "";
+    internships.forEach(intern => {
+      const item = document.createElement('div');
+      item.className = 'intern-item';
+      item.innerHTML = `
+        <div class="intern-title">
+          <span>${intern.title} @ ${intern.company}</span>
+          <span class="intern-date"><i class="far fa-calendar-alt"></i> ${intern.duration}</span>
+        </div>
+        <p style="margin-top: 10px; color: #2c3e66;">${intern.description}</p>
+      `;
+      container.appendChild(item);
+    });
+  }
+
+  function renderAchievements() {
+    const container = document.getElementById('achievementsGrid');
+    if(!container) return;
+    container.innerHTML = "";
+    achievements.forEach(ach => {
+      const card = document.createElement('div');
+      card.className = 'achieve-card';
+      card.innerHTML = `
+        <i class="${ach.icon}"></i>
+        <h4 style="margin: 12px 0 6px;">${ach.title}</h4>
+        <p style="font-size:0.85rem; color:#475569;">${ach.desc}</p>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  // Smooth Scroll & Mobile Menu
+  function initSmoothScroll() {
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if(targetId === "#" || targetId === "") return;
+        const target = document.querySelector(targetId);
+        if(target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const nav = document.getElementById('navLinks');
+          if(nav && nav.classList.contains('show')) nav.classList.remove('show');
+          const toggleIcon = document.querySelector('#mobileMenuBtn i');
+          if(toggleIcon && window.innerWidth <= 780) {
+            toggleIcon.classList.remove('fa-times');
+            toggleIcon.classList.add('fa-bars');
+          }
+        }
+      });
+    });
+  }
+
+  function initMobileMenu() {
+    const toggle = document.getElementById('mobileMenuBtn');
+    const nav = document.getElementById('navLinks');
+    if(toggle && nav) {
+      toggle.addEventListener('click', () => {
+        nav.classList.toggle('show');
+        const icon = toggle.querySelector('i');
+        if(nav.classList.contains('show')) {
+          icon.classList.remove('fa-bars');
+          icon.classList.add('fa-times');
+        } else {
+          icon.classList.remove('fa-times');
+          icon.classList.add('fa-bars');
+        }
+      });
+    }
+    window.addEventListener('resize', () => {
+      if(window.innerWidth > 780 && nav && nav.classList.contains('show')) {
+        nav.classList.remove('show');
+        const icon = toggle?.querySelector('i');
+        if(icon) { icon.classList.remove('fa-times'); icon.classList.add('fa-bars'); }
+      }
+    });
+  }
+
+  function handleProjectLinks() {
+    document.addEventListener('click', (e) => {
+      if(e.target.closest('.project-link')) {
+        e.preventDefault();
+        alert("📌 Full project documentation available on GitHub. Let's connect on LinkedIn for more details!");
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderSkills();
+    renderProjects();
+    renderAchievements();
+    initSmoothScroll();
+    initMobileMenu();
+    handleProjectLinks();
+    // small interaction for social demo
+    const socialIcons = document.querySelectorAll('.social-icon');
+    socialIcons.forEach(icon => {
+      icon.addEventListener('click', (e) => {
+        const href = icon.getAttribute('href');
+        if (!href || href === '#') {
+          e.preventDefault();
+          alert("🔗 Connect with me on LinkedIn / GitHub — feel free to replace these links with actual profiles.");
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>
